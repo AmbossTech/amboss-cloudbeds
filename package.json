@@ -1,0 +1,41 @@
+{
+  "name": "amboss-cloudbeds",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build && node scripts/migrate.mjs",
+    "start": "next start",
+    "migrate": "node scripts/migrate.mjs",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "test": "env -u DATABASE_URL -u DATABASE_URL_UNPOOLED -u TRUSTED_IP_HEADER -u TRUSTED_PROXY_HOPS NODE_ENV=test node --import tsx --test --test-concurrency=1 tests/*.test.ts",
+    "check": "npm run typecheck && npm run lint && npm test && npm run build"
+  },
+  "dependencies": {
+    "@electric-sql/pglite": "^0.3.14",
+    "next": "^15.5.7",
+    "pg": "^8.16.3",
+    "qrcode": "^1.5.4",
+    "react": "^19.2.1",
+    "react-dom": "^19.2.1"
+  },
+  "devDependencies": {
+    "@next/eslint-plugin-next": "^16.5.2",
+    "@types/node": "^22.19.3",
+    "@types/pg": "^8.15.6",
+    "@types/qrcode": "^1.5.6",
+    "@types/react": "^19.2.7",
+    "@types/react-dom": "^19.2.3",
+    "eslint": "^9.39.5",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "tsx": "^4.21.0",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.76.0"
+  },
+  "description": "Cloudbeds ↔ Amboss Payments hosted checkout connector: Cash App / Bitcoin / Stablecoins pay links that settle directly to the hotel's own wallet.",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.3"
+  }
+}
