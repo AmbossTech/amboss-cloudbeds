@@ -1,0 +1,10 @@
+node_modules
+.next
+.pglite
+.env
+.env.*
+*.log
+tsconfig.tsbuildinfo
+coverage
+.vercel
+!.env.example
